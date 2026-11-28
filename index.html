@@ -374,24 +374,15 @@
                 </div>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" id="agents-grid">
-                    <div onclick="openAgentModal('Saber Aballagh', 'Chef de Brigade • En repos', 'Niveau 13 (-3)', 'Commandement tactique global & Stratégie', 'Actuellement en repos. Yazan Marni assure l’intérim à la tête de la Brigade 8.')" class="agent-card bg-amber-950/20 border border-amber-500/40 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-amber-950/40 transition-all">
+                    <div onclick="openAgentModal('Saber Aballagh', 'Chef de groupe', 'Niveau 13 (+5 pts)', 'Commandement de groupe & Stratégie tactique', 'Chef de groupe officiel de la Brigade 8. Bonus de +5 points attribué.')" class="agent-card bg-cyan-950/30 border border-cyan-400/50 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-cyan-900/40 transition-all">
                         <div>
                             <span class="text-white font-bold agent-name block">Saber Aballagh</span>
-                            <span class="text-xs text-cyan-400 font-mono">Chef de Brigade</span>
-                            <span class="inline-block mt-1 bg-amber-500/20 text-amber-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-amber-500/30">EN REPOS</span>
+                            <span class="text-xs text-cyan-400 font-mono font-bold">Chef de groupe</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold px-2 py-0.5 rounded-full border border-cyan-500/30">Niv. 13</span>
-                            <span class="bg-red-500/20 text-red-400 text-xs font-mono font-bold px-1.5 py-0.5 rounded-full border border-red-500/40">-3</span>
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold px-1.5 py-0.5 rounded-full border border-emerald-500/40">+5 pts</span>
                         </div>
-                    </div>
-
-                    <div onclick="openAgentModal('Yazan Marni', 'Chef de brigade par intérim', 'Niveau 12', 'Commandement intérimaire & Coordination opérationnelle', 'Assure la direction et la supervision de la Brigade 8 par intérim pendant le repos de Saber Aballagh.')" class="agent-card bg-cyan-950/30 border border-cyan-400/50 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-cyan-900/40 transition-all">
-                        <div>
-                            <span class="text-white font-bold agent-name block">Yazan Marni</span>
-                            <span class="text-xs text-cyan-300 font-mono font-bold">Chef de brigade par intérim</span>
-                        </div>
-                        <span class="bg-cyan-500/20 text-cyan-300 text-xs font-mono font-bold px-2 py-0.5 rounded-full border border-cyan-500/30">Niv. 12</span>
                     </div>
 
                     <div onclick="openAgentModal('Anis Salmi', 'Opérateur Senior', 'Niveau 11', 'Analyse Réseau & Sécurité Périmétrique', 'Audit des passerelles réseau.')" class="agent-card bg-gray-900/50 border border-gray-700 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-gray-800 transition-all">
@@ -429,9 +420,12 @@
                         <span class="bg-gray-700 text-gray-300 text-xs font-mono font-bold px-2 py-0.5 rounded-full border border-gray-600">Niv. 08</span>
                     </div>
 
-                    <div onclick="openAgentModal('Mohamed Najhi', 'Opérateur Cyber-Tactique', 'Niveau 08', 'Cellule CMT', 'Prise de fonction le 01/11/2026.')" class="agent-card bg-gray-900/50 border border-green-500/40 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-gray-800 transition-all">
+                    <div onclick="openAgentModal('Mohamed Najhi', 'Opérateur Cyber-Tactique', 'Niveau 08 (+4 pts)', 'Cellule CMT', 'Prise de fonction le 01/11/2026. Bonus de +4 points attribué.')" class="agent-card bg-gray-900/50 border border-green-500/40 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-gray-800 transition-all">
                         <div><span class="text-white font-bold agent-name block">Mohamed Najhi</span><span class="text-xs text-green-400">Opérateur Cyber-Tactique</span></div>
-                        <span class="bg-green-500/20 text-green-300 text-xs font-mono font-bold px-2 py-0.5 rounded-full border border-green-500/30">Niv. 08</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="bg-green-500/20 text-green-300 text-xs font-mono font-bold px-2 py-0.5 rounded-full border border-green-500/30">Niv. 08</span>
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold px-1.5 py-0.5 rounded-full border border-emerald-500/40">+4 pts</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -598,7 +592,7 @@
                     <div class="bg-gray-900/70 p-3 rounded-xl border border-cyan-500/40 flex justify-between items-center">
                         <div>
                             <span class="text-white font-bold block">Saber Aballagh</span>
-                            <span class="text-xs text-cyan-400">Chef de Brigade</span>
+                            <span class="text-xs text-cyan-400">Chef de groupe</span>
                         </div>
                         <span class="bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-md border border-cyan-500/30 font-bold">2 000 DH</span>
                     </div>
@@ -928,7 +922,7 @@
                 <div class="flex justify-between items-center pb-4 mb-4 border-b border-gray-800 flex-wrap gap-2">
                     <div class="flex items-center gap-3">
                         <div class="w-3 h-3 bg-cyan-500 rounded-full animate-pulse"></div>
-                        <h2 class="text-lg font-bold text-cyan-400">CANAL INTERNE B8 (RESTREINT - HORS MOHAMED NAJHI)</h2>
+                        <h2 class="text-lg font-bold text-cyan-400">CANAL INTERNE B8 (EFFECTIF - HORS MOHAMED NAJHI • 54 MESSAGES)</h2>
                     </div>
                     
                     <div class="w-full sm:w-64">
@@ -937,18 +931,60 @@
                 </div>
 
                 <div class="flex-1 overflow-y-auto space-y-3 pr-3 text-sm font-mono" id="chat-stream">
-                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg">
-                        <div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de Brigade)</span><span>01:15</span></div>
-                        <p class="text-gray-300">Equipe, salam 3likoum. Wesh kolchi wajed l'opération dyal lila?</p>
-                    </div>
-                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg">
-                        <div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>01:18</span></div>
-                        <p class="text-gray-300">Wa alaykoum assalam Chef. Kolchi f control mn jihat les serveurs et le pare-feu.</p>
-                    </div>
-                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg">
-                        <div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>01:22</span></div>
-                        <p class="text-gray-300">Ana f sandbox kan-dir l'analyse dyal dak l'payload. Mohamed vient d'être validé pour le 1er Novembre.</p>
-                    </div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>00:01</span></div><p class="text-gray-300">Salam l'équipe, point de situation rapide avant le briefing de nuit.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>00:03</span></div><p class="text-gray-300">Bien reçu Chef. Les sondes réseau sont actives sur tous les nœuds.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>00:05</span></div><p class="text-gray-300">RAS côté chiffrement, les clés de session ont été renouvelées.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>00:07</span></div><p class="text-gray-300">Équipement terrain vérifié, batteries chargées à 100%.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>00:09</span></div><p class="text-gray-300">Pare-feu périmétrique sous surveillance continue, zéro intrusion.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-pink-400 mb-1"><span class="font-bold">Ali Benchamssi (Agent Spécialisé)</span><span>00:11</span></div><p class="text-gray-300">Sauvegardes différentielles terminées et vérifiées sans erreur.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-indigo-400 mb-1"><span class="font-bold">Wissal Asbahi (Analyste Junior)</span><span>00:13</span></div><p class="text-gray-300">Les logs SIEM sont propres sur les dernières 24 heures.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-teal-400 mb-1"><span class="font-bold">Ahmed Sajid (Agent Support)</span><span>00:15</span></div><p class="text-gray-300">Stations de travail mises à jour, aucun incident matériel signalé.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>00:18</span></div><p class="text-gray-300">Parfait. Anis, tu peux confirmer la latence sur le relais principal ?</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>00:20</span></div><p class="text-gray-300">Latence stable à 14 ms, aucune perte de paquets.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>00:22</span></div><p class="text-gray-300">J'ai isolé deux requêtes suspectes dans la sandbox pour analyse.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>00:24</span></div><p class="text-gray-300">J'ai bloqué les plages IP correspondantes en préventif.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>00:26</span></div><p class="text-gray-300">Secteur nord calme, patrouille virtuelle effectuée.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-pink-400 mb-1"><span class="font-bold">Ali Benchamssi (Agent Spécialisé)</span><span>00:28</span></div><p class="text-gray-300">Archives chiffrées répliquées sur le stockage sécurisé.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-indigo-400 mb-1"><span class="font-bold">Wissal Asbahi (Analyste Junior)</span><span>00:30</span></div><p class="text-gray-300">Rapport d'alerte quotidien prêt pour validation.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-teal-400 mb-1"><span class="font-bold">Ahmed Sajid (Agent Support)</span><span>00:32</span></div><p class="text-gray-300">Les licences et extensions logicielles sont bien enregistrées.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>00:35</span></div><p class="text-gray-300">Bon boulot tout le monde. On garde ce niveau de vigilance.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>00:37</span></div><p class="text-gray-300">La passerelle secondaire est en standby opérationnel.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>00:39</span></div><p class="text-gray-300">Confirmation : aucune signature malveillante active détectée.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>00:41</span></div><p class="text-gray-300">Canal radio tactique testé, réception claire.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>00:43</span></div><p class="text-gray-300">Règles de filtrage mises à jour selon la directive du jour.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-pink-400 mb-1"><span class="font-bold">Ali Benchamssi (Agent Spécialisé)</span><span>00:45</span></div><p class="text-gray-300">Intégrité des bases de données contrôlée à 100%.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-indigo-400 mb-1"><span class="font-bold">Wissal Asbahi (Analyste Junior)</span><span>00:47</span></div><p class="text-gray-300">J'ai classé les événements par niveau de criticité.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-teal-400 mb-1"><span class="font-bold">Ahmed Sajid (Agent Support)</span><span>00:49</span></div><p class="text-gray-300">Refroidissement des serveurs optimal, températures normales.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>00:52</span></div><p class="text-gray-300">Qui prend le prochain créneau de surveillance des flux ?</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>00:54</span></div><p class="text-gray-300">Je prends le créneau de nuit avec Wissal en appui.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-indigo-400 mb-1"><span class="font-bold">Wissal Asbahi (Analyste Junior)</span><span>00:55</span></div><p class="text-gray-300">C'est noté Chef, je suis en ligne sur le poste de suivi.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>00:58</span></div><p class="text-gray-300">Je reste disponible en supervision à distance.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>01:00</span></div><p class="text-gray-300">Notes d'analyse déposées dans le dossier sécurisé.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>01:02</span></div><p class="text-gray-300">Unité d'intervention prête en cas d'alerte terrain.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-pink-400 mb-1"><span class="font-bold">Ali Benchamssi (Agent Spécialisé)</span><span>01:04</span></div><p class="text-gray-300">Clés de sauvegarde hors ligne vérifiées ce soir.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-teal-400 mb-1"><span class="font-bold">Ahmed Sajid (Agent Support)</span><span>01:06</span></div><p class="text-gray-300">Alimentation onduleur OK, autonomie garantie.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>01:09</span></div><p class="text-gray-300">Merci pour la réactivité de l'équipe sur ce cycle.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>01:11</span></div><p class="text-gray-300">Aucun goulot d'étranglement constaté sur le réseau interne.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>01:13</span></div><p class="text-gray-300">Contrôle d'intégrité des paquets effectué.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>01:15</span></div><p class="text-gray-300">Surveillance périmétrique maintenue sans anomalie.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>01:17</span></div><p class="text-gray-300">Coordonnées de liaison à jour pour la cellule terrain.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-pink-400 mb-1"><span class="font-bold">Ali Benchamssi (Agent Spécialisé)</span><span>01:19</span></div><p class="text-gray-300">Journal d'audit archivé conformément au protocole.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-indigo-400 mb-1"><span class="font-bold">Wissal Asbahi (Analyste Junior)</span><span>01:21</span></div><p class="text-gray-300">Aucune alerte critique sur les derniers relevés.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-teal-400 mb-1"><span class="font-bold">Ahmed Sajid (Agent Support)</span><span>01:23</span></div><p class="text-gray-300">Postes de travail opérationnels à 100%.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>01:25</span></div><p class="text-gray-300">On prépare le prochain point de coordination pour demain matin.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>01:27</span></div><p class="text-gray-300">Bien reçu Chef, tout est prêt de mon côté.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>01:29</span></div><p class="text-gray-300">Synthèse sécurité prête à être partagée en réunion.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>01:31</span></div><p class="text-gray-300">Filtres actifs, aucune tentative d'accès non autorisée.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>01:33</span></div><p class="text-gray-300">Matériel d'intervention rangé et contrôlé.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-pink-400 mb-1"><span class="font-bold">Ali Benchamssi (Agent Spécialisé)</span><span>01:35</span></div><p class="text-gray-300">Sauvegarde finale validée, aucun écart détecté.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-indigo-400 mb-1"><span class="font-bold">Wissal Asbahi (Analyste Junior)</span><span>01:37</span></div><p class="text-gray-300">Tableau des alertes nettoyé et archivé.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-teal-400 mb-1"><span class="font-bold">Ahmed Sajid (Agent Support)</span><span>01:39</span></div><p class="text-gray-300">Support technique en veille active.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>01:41</span></div><p class="text-gray-300">Continuité de service assurée sur l'ensemble du canal.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-blue-400 mb-1"><span class="font-bold">Anis Salmi (Opérateur Senior)</span><span>01:43</span></div><p class="text-gray-300">Connexion stable sur tous les points de contrôle.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-purple-400 mb-1"><span class="font-bold">Chaimaa Benzakri (Analyste Cybersécurité)</span><span>01:45</span></div><p class="text-gray-300">Veille cybersécurité en cours, tout est sous contrôle.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-amber-400 mb-1"><span class="font-bold">Akram Belfqih (Agent Tactique)</span><span>01:47</span></div><p class="text-gray-300">Ligne sécurisée nominale, pas d'alerte à signaler.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-emerald-400 mb-1"><span class="font-bold">Soufiane Hadoui (Expert Intervention)</span><span>01:49</span></div><p class="text-gray-300">Équipe terrain disponible pour la prochaine rotation.</p></div>
+                    <div class="bg-gray-900/60 p-3 rounded-xl border border-gray-800 chat-msg"><div class="flex justify-between text-xs text-cyan-400 mb-1"><span class="font-bold">Saber Aballagh (Chef de groupe)</span><span>01:51</span></div><p class="text-gray-300">Clôture de cette série d'échanges. Restez vigilants.</p></div>
                 </div>
 
                 <div class="mt-4 pt-4 border-t border-gray-800 flex gap-2">
@@ -1250,7 +1286,7 @@
                 else if (cmd === 'pass') res = `Nouveau mot de passe : ${generateTacticalPassword()} | Validité : 5 heures.`;
                 else if (cmd === 'tokens') res = `CyberShield VPN Pro : ${generateAppToken('CSHLD')} | NetTrace Packet Analyzer : ${generateAppToken('NTRCE')} | CryptVault Password Manager : ${generateAppToken('CRVLT')}`;
                 else if (cmd === 'ping') res = "Réponse du relais B8 : 14ms | Chiffrement AES-256 actif.";
-                else if (cmd === 'agent') res = "Mohamed Najhi | ID: AGT-CYB-7742 | Cellule CMT | Prise de fonction : 01/11/2026 | Statut : Validé.";
+                else if (cmd === 'agent') res = "Mohamed Najhi (+4 pts) | ID: AGT-CYB-7742 | Cellule CMT | Prise de fonction : 01/11/2026 | Statut : Validé.";
                 else if (cmd === 'caisse') res = "Caisse de crise : 8 400 DH disponibles | Contribution agent : 800 DH.";
                 else if (cmd === 'alert') {
                     toggleRedAlert();
