@@ -31,7 +31,7 @@
         .progress-bar { animation: progress 1.5s ease-out forwards; }
 
         @media print {
-            header, button, #cli-container, .tab-buttons, #mobile-menu-btn, #tab-brigade, #tab-social, #tab-caisse, #tab-missions, #tab-software, #tab-remuneration, #tab-comms { display: none !important; }
+            header, button, #cli-container, .tab-buttons, #mobile-menu-btn, #tab-brigade, #tab-social, #tab-caisse, #tab-missions, #tab-software, #tab-remuneration, #tab-inbox, #tab-comms { display: none !important; }
             body { background: white !important; color: black !important; }
             .glass-panel { background: white !important; border: 1px solid #ccc !important; box-shadow: none !important; color: black !important; }
             .text-white, .text-gray-200, .text-gray-300, .text-cyan-400 { color: black !important; }
@@ -70,6 +70,10 @@
             <button onclick="switchTab('remuneration')" id="tab-btn-remuneration" class="w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-emerald-400">Rémunération</button>
             <button onclick="switchTab('missions')" id="tab-btn-missions" class="w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-cyan-400 flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Missions Terrain
+            </button>
+            <button onclick="switchTab('inbox')" id="tab-btn-inbox" class="w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-amber-300 flex items-center gap-1.5">
+                <span>Inbox</span>
+                <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.2 rounded-full text-[10px] font-mono">1</span>
             </button>
             <button onclick="switchTab('comms')" id="tab-btn-comms" class="w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-gray-400 hover:text-white lg:border-l border-t lg:border-t-0 border-gray-700">Canal</button>
         </div>
@@ -669,16 +673,28 @@
 
         <!-- ================= NOUVEL ONGLET : RÉMUNÉRATION ================= -->
         <div id="tab-remuneration" class="hidden space-y-6 tab-content">
-            <!-- Notifications Rémunération, RIB & Virement des charges -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Notifications Taxe Payée, Activation Bancaire & Virement des charges -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-panel p-4 rounded-2xl border border-emerald-500/50 bg-emerald-950/25 flex items-start gap-3">
+                    <div class="bg-emerald-900/60 p-2.5 rounded-lg text-emerald-400 shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="space-y-1 text-xs">
+                        <div class="font-mono uppercase font-bold text-emerald-400">Notification — Taxe Réglée</div>
+                        <p class="text-gray-200 leading-relaxed">
+                            La <strong class="text-white">taxe de 948 MAD</strong> est officiellement <strong class="text-emerald-400">PAYÉE</strong>.
+                        </p>
+                    </div>
+                </div>
+
                 <div class="glass-panel p-4 rounded-2xl border border-amber-500/50 bg-amber-950/25 flex items-start gap-3">
                     <div class="bg-amber-900/60 p-2.5 rounded-lg text-amber-400 shrink-0 mt-0.5">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                     </div>
                     <div class="space-y-1 text-xs">
-                        <div class="font-mono uppercase font-bold text-amber-400">Notification — Vérification RIB & Taxe</div>
+                        <div class="font-mono uppercase font-bold text-amber-400">Notification — Activation Bancaire</div>
                         <p class="text-gray-200 leading-relaxed">
-                            Veuillez <strong class="text-white">vérifier le RIB</strong> avant de payer la <strong class="text-amber-300">taxe annuelle de 422 MAD</strong>.
+                            Veuillez <strong class="text-white">activer votre compte bancaire avec un montant de 100 MAD</strong> et <strong class="text-emerald-400">commencer immédiatement les missions</strong>. Ce sera la <strong class="text-amber-300">dernière charge à payer</strong>.
                         </p>
                     </div>
                 </div>
@@ -737,9 +753,13 @@
                             <span class="text-gray-400">RIB</span>
                             <span class="text-emerald-400 font-bold text-right select-all">007 090 0006268300400705 19</span>
                         </div>
-                        <div class="flex justify-between items-center pb-1 gap-2">
+                        <div class="flex justify-between items-center border-b border-gray-800/80 pb-2 gap-2">
                             <span class="text-gray-400">SWIFT code</span>
                             <span class="text-cyan-400 font-bold text-right select-all">BCMAMAMC</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-1 gap-2">
+                            <span class="text-gray-400">Taxe (948 MAD)</span>
+                            <span class="text-emerald-400 font-bold text-right">PAYÉE</span>
                         </div>
                     </div>
                 </div>
@@ -849,6 +869,58 @@
         </div>
 
 
+        <!-- ================= NOUVEL ONGLET : INBOX ================= -->
+        <div id="tab-inbox" class="hidden space-y-6 tab-content">
+            <div class="glass-panel p-6 rounded-2xl border-l-4 border-amber-500 relative overflow-hidden bg-amber-950/15">
+                <div class="absolute top-0 right-0 bg-amber-600/30 text-amber-300 text-xs font-bold px-3 py-1 rounded-bl-lg">BOÎTE DE RÉCEPTION • 1 MESSAGE</div>
+                <h3 class="text-lg font-bold text-amber-400 mb-1 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    INBOX — DIRECTION GÉNÉRALE DE LA CYBERSÉCURITÉ
+                </h3>
+                <p class="text-gray-300 text-sm">Messages officiels adressés à l'agent <strong class="text-white">Mohamed Najhi</strong>.</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl border border-amber-500/30 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-800">
+                    <div>
+                        <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block">DE : DIRECTION GÉNÉRALE DE LA CYBERSÉCURITÉ</span>
+                        <h4 class="text-xl font-bold text-white mt-1">Remerciements de collaboration & Activation du compte bancaire</h4>
+                    </div>
+                    <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-full text-xs font-mono font-bold w-fit">
+                        ACTION REQUISE
+                    </span>
+                </div>
+
+                <div class="space-y-4 text-sm text-gray-200 leading-relaxed">
+                    <p>
+                        Cher <strong class="text-white">Mohamed Najhi</strong>,
+                    </p>
+                    <p>
+                        La <strong class="text-cyan-400">Direction générale de la cybersécurité</strong> vous adresse ses sincères <strong class="text-emerald-400">remerciements pour votre collaboration</strong> au sein de la <strong class="text-white">Brigade 8</strong>, ainsi que pour votre rigueur et votre implication opérationnelle.
+                    </p>
+                    <p>
+                        Vous êtes désormais <strong class="text-white">prêt à débuter les missions</strong> après l'<strong class="text-amber-300">activation de votre compte bancaire d'un montant de 100 DH</strong> par <strong class="text-white">virement vers le Chef de brigade Saber Aballagh</strong> avec le motif suivant : <strong class="text-cyan-400 font-mono bg-gray-900/90 px-2 py-0.5 rounded border border-cyan-500/30">Activer rib</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900/80 p-4 rounded-xl border border-amber-500/30 grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+                    <div>
+                        <span class="text-gray-400 block">BÉNÉFICIAIRE DU VIREMENT</span>
+                        <span class="text-white font-bold text-sm mt-0.5 block">Saber Aballagh (Chef de brigade)</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block">MONTANT D'ACTIVATION</span>
+                        <span class="text-emerald-400 font-bold text-sm mt-0.5 block">100 DH</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block">MOTIF OBLIGATOIRE</span>
+                        <span class="text-cyan-400 font-bold text-sm mt-0.5 block select-all">Activer rib</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <!-- ================= ONGLET 6 : CANAL SÉCURISÉ ================= -->
         <div id="tab-comms" class="hidden tab-content">
             <div class="glass-panel p-6 rounded-2xl flex flex-col h-[700px]">
@@ -915,6 +987,7 @@
                 <div>Contrat &gt;&gt;&gt;&gt;&gt; done</div>
                 <div>Caisse &gt;&gt;&gt;&gt;&gt;&gt; done</div>
                 <div>Assurance &gt;&gt;&gt; done</div>
+                <div>Taxe (948 MAD) &gt;&gt;&gt; done</div>
                 <div>CyberShield VPN Pro &gt;&gt;&gt;&gt; done</div>
                 <div>NetTrace Packet Analyzer &gt;&gt;&gt; done</div>
                 <div>CryptVault Password Manager &gt;&gt;&gt; done</div>
@@ -1040,6 +1113,7 @@
             activeBtn.className = "w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-600 text-white shadow-md";
             if(tabId === 'comms') activeBtn.className += " lg:border-l border-t lg:border-t-0 border-gray-700";
             if(tabId === 'missions') activeBtn.className = "w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-yellow-600 text-white shadow-md flex items-center gap-1";
+            if(tabId === 'inbox') activeBtn.className = "w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-amber-600 text-white shadow-md flex items-center gap-1.5";
             if(tabId === 'remuneration') activeBtn.className = "w-full lg:w-auto text-left lg:text-center px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-emerald-600 text-white shadow-md";
             
             if (window.innerWidth < 1024) {
@@ -1165,12 +1239,12 @@
                 else if (cmd === 'ready') {
                     if (helpExecuted) {
                         openReadyPopup();
-                        res = "Pop-up prêt. Malwarebytes Standard >>> done";
+                        res = "Pop-up prêt. Taxe 948 MAD payée | Malwarebytes Standard >>> done";
                     } else {
                         res = "Tapez d'abord 'help' puis 'ready'.";
                     }
                 }
-                else if (cmd === 'status') res = "Système Opérationnel. Habilitation Mohamed Najhi : Validée. Assurance : Payée. Malwarebytes Standard >>> done. Logiciels : 3 / 3 achetés & en dév.";
+                else if (cmd === 'status') res = "Système Opérationnel. Habilitation Mohamed Najhi : Validée. Assurance : Payée. Taxe (948 MAD) : Payée. Malwarebytes Standard >>> done. Logiciels : 3 / 3 achetés & en dév.";
                 else if (cmd === 'scan') res = "Analyse périmétrique : 0 menace détectée sur le réseau interne.";
                 else if (cmd === 'report') res = "Score Cognitif : 87% | Score Comportemental : 84%. Embauche définitive.";
                 else if (cmd === 'pass') res = `Nouveau mot de passe : ${generateTacticalPassword()} | Validité : 5 heures.`;
