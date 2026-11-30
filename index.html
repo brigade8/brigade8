@@ -902,10 +902,11 @@
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 px-2.5 py-0.5 rounded text-xs font-mono font-bold">WALLET MISSION • HONEYPOT &amp; FORENSIC</span>
                             <span id="swl-status-badge" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded text-xs font-mono font-bold">SOLDE ACTUEL : 0 $ (À REMPLIR À 20 $)</span>
+                            <span class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded text-[11px] font-mono">SAUVEGARDE AUTO ACTIVE</span>
                         </div>
                         <h4 class="text-xl font-bold text-white mt-2">SecureWallet — Mohamed Najhi (Conçu pour les 2 Missions)</h4>
                         <p class="text-xs text-gray-300 mt-1 leading-relaxed">
-                            Wallet conçu pour les 2 missions afin de tester si un voleur de wallets en ligne peut hacker la SecureWallet ou son argent, capturer les informations de l'inconnu et conserver une preuve. Les 3 membres de la brigade doivent remplir leur wallet : <strong class="text-white">Mohamed Najhi</strong>, pour pouvoir ajouter des fonds et remplir sa SecureWallet à <strong class="text-cyan-400">20 $</strong> (actuellement à <strong id="swl-inline-zero" class="text-amber-300">0 $</strong>), doit rentrer le <strong class="text-amber-300">code de la transaction</strong>.
+                            Wallet conçu pour les 2 missions afin de tester si un voleur de wallets en ligne peut hacker la SecureWallet ou son argent, capturer les informations de l'inconnu et conserver une preuve. Les 3 membres de la brigade doivent remplir leur wallet : <strong class="text-white">Mohamed Najhi</strong>, pour pouvoir ajouter des fonds et remplir sa SecureWallet à <strong class="text-cyan-400">20 $</strong> (actuellement à <strong id="swl-inline-zero" class="text-amber-300">0 $</strong>), doit rentrer le <strong class="text-amber-300">code de la transaction</strong>. Vos données sont sauvegardées automatiquement même après fermeture de l'application.
                         </p>
                     </div>
                     <div class="bg-gray-900/90 border border-cyan-500/40 rounded-xl p-3.5 text-right font-mono shrink-0">
@@ -1396,6 +1397,9 @@
     </div>
 
     <script>
+        const STORAGE_KEY = 'brigade8_saved_state_v1';
+        const _txAuthHash = '111275360004';
+
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playBeep(freq = 800, type = 'sine', duration = 0.08) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1416,7 +1420,66 @@
             document.getElementById('nav-menu').classList.toggle('hidden');
         }
 
+        let secureWalletBalance = 0;
+        const secureWalletTarget = 20;
+        let walletEvidence = [];
+        let crewFilledState = { saber: true, chaimaa: true };
+        let vaultEntries = [
+            { id: 1, label: 'Nœud Mission Réseau Ombre', secret: 'B8-OMBRE-K409-AES256!' },
+            { id: 2, label: 'Passerelle Delta Relay Key', secret: 'DLT-512-SEC-KEY#8842' }
+        ];
+        let lastVerdictHtml = '';
+
+        function saveAppState() {
+            try {
+                const payload = {
+                    secureWalletBalance,
+                    walletEvidence,
+                    crewFilledState,
+                    vaultEntries,
+                    lastVerdictHtml,
+                    activeTab: localStorage.getItem('activeBrigadeTab') || 'dashboard'
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                console.warn('Sauvegarde locale indisponible:', e);
+            }
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (typeof data.secureWalletBalance === 'number') {
+                    secureWalletBalance = data.secureWalletBalance;
+                }
+                if (Array.isArray(data.walletEvidence)) {
+                    walletEvidence = data.walletEvidence;
+                }
+                if (data.crewFilledState && typeof data.crewFilledState === 'object') {
+                    crewFilledState = {
+                        saber: Boolean(data.crewFilledState.saber),
+                        chaimaa: Boolean(data.crewFilledState.chaimaa)
+                    };
+                }
+                if (Array.isArray(data.vaultEntries) && data.vaultEntries.length > 0) {
+                    vaultEntries = data.vaultEntries;
+                }
+                if (typeof data.lastVerdictHtml === 'string' && data.lastVerdictHtml.trim() !== '') {
+                    lastVerdictHtml = data.lastVerdictHtml;
+                }
+                if (data.activeTab) {
+                    localStorage.setItem('activeBrigadeTab', data.activeTab);
+                }
+            } catch (e) {
+                console.warn('Chargement de sauvegarde impossible:', e);
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
+            loadAppState();
+
             const ctx = document.getElementById('radarChart').getContext('2d');
             new Chart(ctx, {
                 type: 'radar',
@@ -1450,10 +1513,19 @@
             renderVaultEntries();
             generateVaultPassword();
             updateSecureWalletUI();
+            renderWalletEvidence();
+            syncCrewButtonsUI();
+
+            if (lastVerdictHtml) {
+                const verdictEl = document.getElementById('swl-test-verdict');
+                if (verdictEl) verdictEl.innerHTML = lastVerdictHtml;
+            }
 
             const savedTab = localStorage.getItem('activeBrigadeTab') || 'dashboard';
             switchTab(savedTab);
         });
+
+        window.addEventListener('beforeunload', saveAppState);
 
         function switchTab(tabId) {
             playBeep(900);
@@ -1475,6 +1547,7 @@
             }
 
             localStorage.setItem('activeBrigadeTab', tabId);
+            saveAppState();
         }
 
         function updateClock() {
@@ -1499,13 +1572,7 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        /* ================= SECUREWALLET MOHAMED NAJHI (CODE TRANSACTION REQUIS) ================= */
-        let secureWalletBalance = 0;
-        const secureWalletTarget = 20;
-        const _txAuthHash = '111275360004';
-        let walletEvidence = [];
-        let crewFilledState = { saber: true, chaimaa: true };
-
+        /* ================= SECUREWALLET MOHAMED NAJHI (CODE TRANSACTION + SAUVEGARDE) ================= */
         function updateSecureWalletUI() {
             const balStr = `${secureWalletBalance} $`;
             const balEl = document.getElementById('swl-balance-display');
@@ -1530,6 +1597,13 @@
                     badgeEl.className = 'bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded text-xs font-mono font-bold';
                 }
             }
+        }
+
+        function syncCrewButtonsUI() {
+            const saberBtn = document.getElementById('crew-btn-saber');
+            const chaimaaBtn = document.getElementById('crew-btn-chaimaa');
+            if (saberBtn) saberBtn.textContent = crewFilledState.saber ? 'Rempli (80 $)' : 'À remplir (80 $)';
+            if (chaimaaBtn) chaimaaBtn.textContent = crewFilledState.chaimaa ? 'Rempli (40 $)' : 'À remplir (40 $)';
         }
 
         function submitWalletFundsWithCode() {
@@ -1557,9 +1631,11 @@
             updateSecureWalletUI();
 
             feedbackEl.className = 'text-[11px] text-emerald-400 font-bold';
-            feedbackEl.textContent = 'Code validé : SecureWallet remplie à 20 $.';
+            feedbackEl.textContent = 'Code validé : SecureWallet remplie à 20 $ (sauvegardé).';
 
-            document.getElementById('swl-test-verdict').innerHTML = `<strong class="text-emerald-400">SecureWallet remplie à 20 $ :</strong> Code de transaction validé pour Mohamed Najhi. Vous pouvez maintenant lancer une simulation de vol en ligne.`;
+            lastVerdictHtml = `<strong class="text-emerald-400">SecureWallet remplie à 20 $ :</strong> Code de transaction validé pour Mohamed Najhi et enregistré localement. Vous pouvez lancer une simulation de vol en ligne.`;
+            document.getElementById('swl-test-verdict').innerHTML = lastVerdictHtml;
+            saveAppState();
         }
 
         function resetSecureWalletToZero() {
@@ -1571,19 +1647,16 @@
                 feedbackEl.className = 'text-[11px] text-gray-400';
                 feedbackEl.textContent = 'Solde remis à 0 $. Rentrez le code de la transaction pour ajouter 20 $.';
             }
-            document.getElementById('swl-test-verdict').innerHTML = `<strong class="text-amber-300">SecureWallet à 0 $ :</strong> Mohamed Najhi doit rentrer le code de la transaction pour ajouter des fonds (objectif 20 $).`;
+            lastVerdictHtml = `<strong class="text-amber-300">SecureWallet à 0 $ :</strong> Mohamed Najhi doit rentrer le code de la transaction pour ajouter des fonds (objectif 20 $).`;
+            document.getElementById('swl-test-verdict').innerHTML = lastVerdictHtml;
+            saveAppState();
         }
 
         function toggleCrewWallet(member) {
             playBeep(850);
             crewFilledState[member] = !crewFilledState[member];
-            if (member === 'saber') {
-                const btn = document.getElementById('crew-btn-saber');
-                btn.textContent = crewFilledState.saber ? 'Rempli (80 $)' : 'À remplir (80 $)';
-            } else if (member === 'chaimaa') {
-                const btn = document.getElementById('crew-btn-chaimaa');
-                btn.textContent = crewFilledState.chaimaa ? 'Rempli (40 $)' : 'À remplir (40 $)';
-            }
+            syncCrewButtonsUI();
+            saveAppState();
         }
 
         function simulateWalletTheftAttempt() {
@@ -1597,12 +1670,13 @@
             const proofId = `PRV-SWL-${1000 + walletEvidence.length + 1}`;
             const timestamp = new Date().toLocaleTimeString('fr-FR');
 
-            document.getElementById('swl-test-verdict').innerHTML = `
+            lastVerdictHtml = `
                 <div class="space-y-1">
                     <div><strong class="text-emerald-400">RÉSULTAT DU TEST :</strong> Le voleur en ligne <strong class="text-white">${actor.alias}</strong> <strong>NE PEUT PAS</strong> hacker la SecureWallet ni voler l'argent (<strong>0 $ volé</strong> sur un solde intact de <strong class="text-cyan-400">${secureWalletBalance} $</strong>).</div>
                     <div class="text-amber-300"><strong>Preuve capturée (${proofId}) :</strong> IP ${actor.ip} • Vecteur : ${actor.vector} • Empreinte : ${actor.device}.</div>
                 </div>
             `;
+            document.getElementById('swl-test-verdict').innerHTML = lastVerdictHtml;
 
             walletEvidence.unshift({
                 proofId,
@@ -1612,6 +1686,7 @@
             });
 
             renderWalletEvidence();
+            saveAppState();
         }
 
         function renderWalletEvidence() {
@@ -1620,7 +1695,7 @@
             countEl.textContent = `${walletEvidence.length} Preuve${walletEvidence.length > 1 ? 's' : ''}`;
 
             if (walletEvidence.length === 0) {
-                logEl.innerHTML = `<div class="text-gray-500">Aucune tentative de vol enregistrée pour le moment.</div>`;
+                logEl.innerHTML = `<div class="text-gray-500">Aucune tentative de vol enregistrée pour le moment. Les traces IP, signatures de drain et preuves horodatées apparaîtront ici.</div>`;
                 return;
             }
 
@@ -1844,11 +1919,6 @@
             }
         }, 4500);
 
-        let vaultEntries = [
-            { id: 1, label: 'Nœud Mission Réseau Ombre', secret: 'B8-OMBRE-K409-AES256!' },
-            { id: 2, label: 'Passerelle Delta Relay Key', secret: 'DLT-512-SEC-KEY#8842' }
-        ];
-
         function generateVaultPassword() {
             const len = parseInt(document.getElementById('cv-length').value, 10) || 20;
             document.getElementById('cv-gen-output').value = generateTacticalPassword(len);
@@ -1863,7 +1933,8 @@
             document.getElementById('cv-new-label').value = '';
             document.getElementById('cv-new-secret').value = '';
             renderVaultEntries();
-            showVaultToast('Entrée ajoutée au coffre.');
+            saveAppState();
+            showVaultToast('Entrée ajoutée et sauvegardée.');
         }
 
         function copyVaultText(text) {
